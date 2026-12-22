@@ -1,0 +1,34 @@
+# nomes dos menus. Armas: até 10 letras. Itens: até 7. {t} e {r} são letras estreitas (meia largura).
+arma	Pistola
+arma	Submet{r}al.
+arma	Granadas
+arma	Foguetes
+arma	Explosivo
+arma	Minas
+arma	Míssil
+arma	Silenciado{r}
+item	Colete
+item	Traje
+item	Lan{t}e{r}na
+item	Óculos
+item	Máscara
+item	Cigarro
+item	De{t}ec{t}or
+item	Antena
+item	Zoom
+item	Tanque
+item	Bússola
+item	Paraq.
+item	An{t}ído{t}o
+item	Ca{r}{t}ão 1
+item	Ca{r}{t}ão 2
+item	Ca{r}{t}ão 3
+item	Ca{r}{t}ão 4
+item	Ca{r}{t}ão 5
+item	Ca{r}{t}ão 6
+item	Ca{r}{t}ão 7
+item	Ca{r}{t}ão 8
+item	Ração
+item	Escuta
+item	Farda
+item	Caixa

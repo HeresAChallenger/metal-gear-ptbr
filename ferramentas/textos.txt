@@ -1,0 +1,162 @@
+# Falas: número [tipo de janela] texto.   | nova linha   // nova página   {obtido} = mostra de uma vez
+# Tipos: 0 = 7x1   1 = 19x3   2 = 16x5   3 = 23x5 (rádio)   4 = 17x2
+# A quebra de linha dentro da página é automática (monta.py).
+01 [4] Troca da guarda!!
+02 [3] Aqui é Big Boss...|Operação Intrude N313. // Infiltre-se em Outer Heaven, a fortaleza inimiga, e destrua a arma suprema, Metal Gear! // Primeiro, faça contato com Grey Fox, que sumiu, e descubra o que é a arma suprema, Metal Gear. // Daqui em diante, use a frequência 120.85.|...Câmbio.
+03 [3] Aqui é Big Boss...|Sua missão é de infiltração. Aja sem ser visto pelo inimigo.|...Câmbio.
+04 [3] Aqui é Big Boss...|Pegue armas e equipamento nos caminhões e depósitos do inimigo! // Pegue munição dos guardas!! // Para abrir as portas, você precisa de cartões. Procure por eles.|...Câmbio.
+05 [3] Aqui é Big Boss...|Os elevadores levam de um andar a outro. Decore onde eles ficam.|...Câmbio.
+06 [4] Parado!!
+07 [4] Você está preso!
+08 [4] Ração|obtida.{obtido}
+09 [3] Aqui é Big Boss...|Ração? É comida de emergência. Não coma já, guarde.|...Câmbio.
+0A [3] Aqui é Solid Snake...|Responda, por favor.
+0B [4] Cartão 1|obtido.{obtido}
+0C [3] Aqui é Big Boss...|Cartão? Ele serve para abrir portas. // Cada porta exige um cartão de número diferente. Fique atento.|...Câmbio.
+0D [4] Binóculo|obtido.{obtido}
+0E [3] Aqui é Big Boss...|Binóculo? // Use para observar os arredores: o terreno ao longe e a posição dos inimigos. // Crie o hábito de sempre usar o binóculo.|...Câmbio.
+0F [3] ...Está me ouvindo?|Solid Snake...|Eu não vou morrer...|Um dia vamos acertar as contas. // Algum dia...|Nos veremos de novo!
+10 [4] Pistola|obtida.{obtido}
+11 [3] Aqui é Big Boss...|Pistola?|Beretta M92F... // Você sabe como usar. Procure munição e não desperdice balas.|...Câmbio.
+12 [4] Minas|obtidas.{obtido}
+13 [3] Aqui é Big Boss...|Minas?|Você sabe como usar.|...Câmbio.
+14 [3] Aqui é Big Boss...|Deve haver uma resistência aí. Tente contato pelo rádio.|...Câmbio.
+15 [4] Munição|obtida.{obtido}
+16 [3] Aqui é Big Boss...|Há um limite de munição que você pode levar. Fique atento.|...Câmbio.
+17 [3] Aqui é Schneider, líder da resistência... // Vou guiar você dentro da fortaleza. Chame na frequência 120.79.|...Câmbio.
+18 [3] Aqui é Big Boss...|Cuidado com as câmeras de vigilância.|...Câmbio.
+19 [3] Aqui é Big Boss...|Esqueci de dizer: na zona de gás, você precisa da máscara de gás. // Schneider, o líder da resistência, deve saber onde ela está.|...Câmbio.
+1A [3] Aqui é Schneider, líder da resistência... A máscara de gás está ao sul do 1º andar.|...Câmbio.
+1B [1] Você me salvou! // Diane, da resistência, vai ajudar. // A frequência dela é 120.33. // Ela conhece bem o inimigo.
+1C [4] Você me salvou!
+1D [4] Míssil teleguiado|obtido.{obtido}
+1E [3] Aqui é Big Boss...|Míssil teleguiado? // É um míssil que você dirige por controle remoto. Use onde há muitos obstáculos.|...Câmbio.
+1F [3] Aqui é a Rádio KNK.|Interrompemos com uma notícia urgente. // Na madrugada de hoje, um grande terremoto teria atingido a região de Galzburg, África do Sul...
+20 [1] Você me salvou! // O FOX HOUNDER que entrou há alguns dias está vivo. // Ele foi capturado por eles.
+21 [4] Aaah! Que sono!!
+22 [4] Peguei no sono!
+23 [1] Um FOX HOUNDER se infiltrou, parece. Não deixem passar!
+24 [3] Aqui é Big Boss...|Vou explicar as teclas de função.|F1: pausa. // F2: escolher arma.|F3: escolher equipamento.|F4: rádio. // Guarde bem isso na cabeça.|...Câmbio.
+25 [4] Cartão 2|obtido.{obtido}
+26 [3] Aqui é Big Boss...|Esqueci de dizer: contra a alta tensão, destrua o painel de energia. // Use o míssil teleguiado. Schneider, o líder da resistência, sabe onde ele está.|...Câmbio.
+27 [3] Aqui é Schneider, líder da resistência... O míssil teleguiado está a sudoeste.|...Câmbio.
+28 [4] Caixa de papelão|obtida.{obtido}
+29 [3] Aqui é Big Boss...|Caixa de papelão? Você vai se mudar?|...Câmbio.
+2A [3] Aqui é Big Boss...|Esqueci de dizer: há uma barreira de vento no terraço. // Procure o traje antibombas!|...Câmbio.
+2B [4] Silenciador|obtido.{obtido}
+2C [3] Aqui é Big Boss...|Silenciador? Com ele, ninguém ouve seus tiros.|...Câmbio.
+2D [3] E agora, a equipe de|METAL GEAR... //   PROGRAMA PRINCIPAL||    Hiroyuki Fukui //    PROGRAMA AUXILIAR||    Tomonori Otsuka|     Koji Toyohara //     DESIGN GRÁFICO||     Masami Tabata|     Azusa Fujimoto //    EFEITOS SONOROS||      Iku Mizutani //   EFEITOS ADICIONAIS|| Shigehiro Takenouchi|    Motoaki Furukawa //     DESIGN DO JOGO||      Hideo Kojima //    APRESENTADO POR||        KONAMI||         1987
+2E [4] Lança-granadas|obtido.{obtido}
+2F [3] Aqui é Big Boss...|Lança-granadas M79?|Você sabe como usar.|...Câmbio.
+30 [3] Aqui é Big Boss...|Esqueci de dizer: cuidado com os sensores infravermelhos. // Você precisa dos óculos infravermelhos.|...Câmbio.
+31 [3] Aqui é Big Boss...|Em locais abertos, você precisa de camuflagem. // Por exemplo, algo para se cobrir...|...Câmbio.
+32 [3] Aqui é Big Boss...|Verifique seu equipamento!! // O inimigo não terá posto uma escuta em você?|...Câmbio.
+33 [3] Aqui é Schneider...|O traje antibombas está no subsolo.|...Câmbio.
+34 [1] Você me salvou! // Um FOX HOUNDER chamado Grey Fox... // deve estar preso na solitária secreta.
+35 [3] Aqui é Schneider...|A solitária secreta? Infelizmente, não sei...|...Câmbio.
+36 [1] Você me salvou! // O melhor jeito de chegar à solitária secreta... // é deixar o inimigo capturar você.
+37 [4] Cartão 4|obtido.{obtido}
+38 [4] Submetralhadora|obtida.{obtido}
+39 [3] Aqui é Big Boss...|Submetralhadora?|Ingram MAC-11...|Você sabe como usar.|...Câmbio.
+3A [3] Aqui é Big Boss...|Infiltração concluída. Procure a solitária de Grey Fox. // Examine as paredes!!|...Câmbio.
+3B [2] Que bom que veio, novato...|Eu sou Grey Fox. // Metal Gear, a arma suprema, é um tanque bípede que // leva ogivas nucleares e anda em qualquer terreno. // Quando ficar pronto, poderá lançar ataques nucleares // de qualquer lugar da Terra. // Ele precisa ser destruído antes disso, a todo custo. // Só há um modo de destruir Metal Gear. // Quem sabe é o criador dele, o Dr. Pettrovich... // Ele deve estar preso em algum lugar deste prédio. // Encontre o Dr. Pettrovich!
+3C [3] Aqui é Big Boss...|Recupere suas armas e seu equipamento e fuja! // Devem estar escondidos em alguma sala. Procure com socos!|...Câmbio.
+3D [1] Eu sou|Shoot Gunner!! // Ninguém jamais fugiu daqui!
+3E [4] Armas e itens|recuperados!!
+3F [4] Cartão 3|obtido.{obtido}
+40 [3] Aqui é Schneider... // Bata nas paredes e exploda onde o som for diferente.|...Câmbio.
+41 [4] Colete à prova de balas obtido.{obtido}
+42 [3] Aqui é Big Boss...|Colete à prova de balas? Homem que é homem não usa!|...Câmbio.
+43 [4] Traje antibombas|obtido.{obtido}
+44 [3] Aqui é Big Boss...|Traje antibombas? Resiste a explosões e ao vento.|...Câmbio.
+45 [4] Explosivos|obtidos.{obtido}
+46 [3] Aqui é Big Boss...|Explosivo plástico? É uma bomba que você pode pôr em qualquer lugar.|...Câmbio.
+47 [4] Uniforme inimigo|obtido.{obtido}
+48 [3] Aqui é Big Boss...|Uniforme inimigo?|De marinheira?|...Câmbio.
+49 vazio
+4A vazio
+4B [4] Óculos infraverm.|obtidos.{obtido}
+4C [3] Aqui é Big Boss...|Óculos infravermelhos? Com eles você enxerga os sensores.|...Câmbio.
+4D [1] Você me salvou! // Só dá para chegar ao pátio saltando de // paraquedas do terraço.
+4E [1] Você me salvou! // Dr. Pettrovich está na solitária do pátio.
+4F [1] Eu sou|Machinegun Kid!!|Daqui não passa!
+50 [3] Oi. Aqui é Diane... // Machinegun Kid deve ser fraco contra o míssil teleguiado.|...Tchau.
+51 [4] Paraquedas|obtido.{obtido}
+52 [3] Aqui é Big Boss...|Paraquedas? Coloque antes de saltar.|...Câmbio.
+53 [3] Aqui é Schneider...|O paraquedas está no 2º andar.|...Câmbio.
+54 [1] Você me salvou! // Com um paraquedas, dá para saltar pela falha na cerca.
+55 [4] Detector de minas|obtido.{obtido}
+56 [3] Aqui é Big Boss...|Detector de minas? Ele mostra onde estão as minas.|...Câmbio.
+57 [3] Aqui é Schneider, líder da resistência...|O detector de minas está no terraço.|...Câmbio.
+58 [3] Oi. Aqui é Diane...|Dá para derrubar o Hind D com o lança-granadas.|...Tchau.
+59 [1] Dr. Pettrovich...|Cheguei tarde?...
+5A [1] Você me salvou! // Dr. Pettrovich acaba de ser levado para o Prédio 2. // O Prédio 2 fica 10 km ao norte daqui.
+5B [4] Droga! O caminhão começou a andar!!
+5C [3] Oi. Aqui é Diane...|Dá para destruir o tanque com as minas.|...Tchau.
+5D [3] Aqui é Big Boss...|É um posto de controle. Vista o uniforme inimigo e entre! // Daqui em diante, use a frequência 120.13.|...Câmbio.
+5E [3] Aqui é Schneider, líder da resistência... O uniforme inimigo está no subsolo do Prédio 1. // Daqui em diante, vou usar a frequência 120.26.|...Câmbio.
+5F [3] Oi. Aqui é Diane...|Daqui em diante, vou usar a frequência 120.91. // Me chame de novo, tá?|...Tchau.
+60 [4] Lanterna|obtida.{obtido}
+61 [3] Aqui é Big Boss...|Lanterna?|Você sabe como usar.|...Câmbio.
+62 [4] Antena|obtida.{obtido}
+63 [3] Aqui é Big Boss...|Havia interferência no sinal, mas com isso está resolvido.|...Câmbio.
+64 [3] Aqui é Schneider...|O elevador do norte só sobe.|...Câmbio.
+65 [1] Você me salvou!|Dr. Pettrovich está na cela do subsolo.
+66 vazio
+67 [4] Cartão 5|obtido.{obtido}
+68 vazio
+69 [3] Aqui é Schneider...|O elevador do sul só desce.|...Câmbio.
+6A [3] Aqui é Schneider...|Daqui em diante é zona de gás.|...Câmbio.
+6B [1] Você me salvou! // Para sair deste andar, só achando o elevador do norte!
+6C [1] Eu sou|Fire Trooper!!|Vou torrar você!!
+6D [1] Caiu na armadilha! // O verdadeiro|Dr. Pettrovich está no 2º andar... // Morra, FOX HOUNDER!!
+6E [4] Cartão 6|obtido.{obtido}
+6F [3] Aqui é Schneider...|Mais adiante fica o elevador do norte.|...Câmbio.
+70 [3] Aqui é Schneider...|A lanterna está no 1º andar.|...Câmbio.
+71 [3] Oi. Aqui é Diane. Tudo bem?|Cuidado com os alçapões!|...Tchau.
+72 [3] Oi. Aqui é Diane...|Os Arnold que guardam a porta são imortais!|Fuja!!
+73 [1] Você me salvou! // Para cruzar o deserto, você precisa da bússola.
+74 [1] Você me salvou! // Fale com Jennifer, da resistência. // A frequência dela é 120.48. // Ela vai ajudar de dentro. // Mas é orgulhosa. // Só deve responder a quem está na patente máxima.
+75 [3] Aqui é Jennifer...|Vou preparar um lança-foguetes. Venha buscar.|...Câmbio.
+76 [3] Aqui é Jennifer...|Vou abrir a porta agora.|...Câmbio.
+77 [4] Lança-foguetes|obtido.{obtido}
+78 [4] Bússola|obtida.{obtido}
+79 [4] Antídoto|obtido.{obtido}
+7A [3] Aqui é Schneider...|A bússola está no 2º andar.|...Câmbio.
+7B [1] Você me salvou! // O fundo do canal leva ao Prédio 3.
+7C [2] Eu sou o Dr. Pettrovich. Minha filha, Ellen, é refém deles. // Se não salvarem Ellen, não posso falar sobre Metal Gear. // Ellen está presa no subsolo do Prédio 1. Por favor, salve-a.
+7D [2] Eu sou o|Dr. Pettrovich. // Metal Gear está 20 km ao norte deste prédio... // no 100º subsolo do Prédio 3. // Só há um modo de destruir Metal Gear. // Ponha explosivos plásticos nas pernas, onde a blindagem é fina. // D é direita e E é esquerda.|A ordem é: // D, D, E,|D, E, E, D, E,|E, D, D, E, D,|E, D... // Esqueci o resto! // Enfim, são 16 explosivos ao todo. // O cartão da porta de saída do Prédio 2 está com os Arnold. // Eles são fracos contra o lança-foguetes! // Boa sorte...
+7E [3] Aqui é Schneider...|O Prédio 1 tem uma passagem secreta. // Ela sai do sudoeste do subsolo.|...Câmbio.
+7F [0] Entre!
+80 [0] Ajude!
+81 [2] Obrigada...|Eu sou Ellen, filha do Dr. Pettrovich. // Meu pai foi ameaçado e forçado a construir Metal Gear. // Por favor, salve logo o meu pai.
+82 [3] Oi. Aqui é Diane...|Contra o veneno do escorpião, use o antídoto.|...Tchau.
+83 [4] Você me salvou!
+84 [3] Aqui é Big Boss...|Entre na porta da esquerda!|...Câmbio.
+85 [3] Aqui é Big Boss...|Entre no caminhão da ponta direita!|...Câmbio.
+86 [3] Aqui é Jennifer...|Destrua a parede!!|...Câmbio.
+87 [3] Aqui é Jennifer!|Deve haver um tanque de oxigênio atrás da parede!!|...Câmbio.
+88 [3] Aqui é Big Boss...|Solid Snake!|Operação cancelada!|Volte imediatamente. // Isto é uma ordem!!|Desligue o MSX!!|...Câmbio.
+89 [3] Aqui é Jennifer! // O cartão que abre a próxima porta está no lado leste do Prédio 3. // Ele se liga ao canal do Prédio 2.|...Tchau.
+8A [3] Aqui é Schneider...|Descobri quem é o chefe de Outer Heaven! // Imagine só...|O chefe de Outer Heaven é... // ...Aaah!!|...
+8B [1] Eu sou|Coward Duck! // Atire, se tiver coragem!!
+8C [1] Você me salvou! // Eu sou irmão da Jennifer. // Na hora de fugir... // suba pela escada da ponta esquerda!!
+8D [3] Oi. Aqui é Diane!|Só a pistola vence sem matar seus aliados.|...Tchau.
+8E [3] Aqui é Jennifer...|O cartão 8 está com Coward Duck. // Meu irmão está entre os reféns! Não o mate... // Se algo acontecer com ele, não ajudo mais você!
+8F [4] Cartão 8|obtido.{obtido}
+90 [1] Você me salvou! // O chefe de Outer Heaven é... // o comandante da FOX HOUND, Big Boss! // Ele está por trás de tudo! Não se deixe enganar!!
+91 [3] Aqui é Jennifer!!|Quebre a parede da esquerda!|...Câmbio.
+92 [3] Aqui é Jennifer!|O jeito é passar correndo de uma vez! // Com rações, vai dar certo.|...Câmbio.
+93 [2] Solid Snake!|Você chegou longe!... // ...Eu sou o comandante da FOX HOUND e também... // o chefe desta fortaleza, Outer Heaven: Big Boss!! // Dei a missão a você, um novato... // para que levasse informações falsas... // Mas você foi longe demais.|Longe demais! // Solid Snake! // Eu não vou morrer sozinho. Você vai comigo!! // Pode vir!
+94 [3] Aqui é Jennifer!|O cigarro aumenta o tempo do cronômetro.|Volte com vida!|Solid Snake...
+95 [3] Aqui é Diane!|Não sei como vencer Big Boss...|Só depende de você,|Solid Snake! // ...Eu...|Sobre você, eu...|Não, não é nada...|Tome cuidado...
+96 [1] Emergência!! // Emergência!! // A autodestruição de Outer Heaven foi ativada! // Todos devem evacuar imediatamente!
+97 [4] Máscara de gás|obtida.{obtido}
+98 [4] Tanque oxigênio|obtido.{obtido}
+99 [4] Cartão 7|obtido.{obtido}
+9A [3] Aqui é Big Boss...|Máscara de gás? Use na zona de gás.|...Câmbio.
+9B [3] Aqui é Solid Snake...|Metal Gear foi destruído.|Operação Intrude N313 concluída! // Tudo acabou...|Tudo... // Estou voltando para a base.|...Câmbio.
+9C [3] Oi. Aqui é Diane...|Eles usam silenciadores.|...Câmbio.
+9D [3] Aqui é Steve...|Diane? Ela saiu para fazer compras e ainda não voltou...
+9E [3] Aqui é Steve...|Diane? Agora ela está no banho...
+9F [3] Aqui é Steve...|Diane?|Você de novo?! // Não chegue mais perto da Diane!!
