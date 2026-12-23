@@ -108,6 +108,17 @@ def nomes(d):
             d[B + ar[0]:B + ar[0] + len(c)] = c
             d[B + tab + 2 * i:B + tab + 2 * i + 2] = ar[0].to_bytes(2, "little"); ar[0] += len(c)
 
+# onde a partida volta: (sala, sala anterior), os 31 pontos de retorno do jogo (banco 6, BE73h)
+MARCADOR = "-"
+_L = """7979 INÍCIO|7900 PRÉDIO 1|F003 PRÉDIO 1-1º ANDAR|F01F PRÉDIO 1-3º ANDAR|F227 PRÉDIO 1-3º ANDAR|F10F PRÉDIO 1-1º ANDAR
+F11B PRÉDIO 1-2º ANDAR|F235 PRÉDIO 1-TERRAÇO|F13F PRÉDIO 1-SUBSOLO|F348 PRÉDIO 2-1º ANDAR|F5CE PRÉDIO 2-1º ANDAR
+F35F PRÉDIO 2-SUBSOLO|F5CF PRÉDIO 2-SUBSOLO|F458 PRÉDIO 2-TERRAÇO|F69A PRÉDIO 2-TERRAÇO|F351 PRÉDIO 2-2º ANDAR
+F5CD PRÉDIO 2-2º ANDAR|F76D PRÉDIO 3|FA73 PRÉDIO 3-SUBSOLO|A508 SOLITÁRIA|0ACC PRÉDIO 1-1º ANDAR|400B RUMO AO PRÉDIO 2
+4945 PRÉDIO 2-1º ANDAR|7D5D PRÉDIO 2-SUBSOLO|387B PRÉDIO 1-SUBSOLO|664B RUMO AO PRÉDIO 3|6C68 PRÉDIO 3|694E CANAL
+6E6B PRÉDIO 3|7674 PRÉDIO 3-SUBSOLO|7B38 PASSAGEM SECRETA"""
+LUGARES = [(int(x[:2], 16), int(x[2:4], 16), x[5:]) for x in _L.replace("\n", "|").split("|")]
+assert len(LUGARES) == 31
+
 def disco(d, jp):
     """Salvar em disquete: disco.asm no banco 19, com as ligações nos bancos 0 e 15."""
     chama = lambda o: jp[o + 1] | jp[o + 2] << 8
@@ -116,7 +127,17 @@ def disco(d, jp):
     inc = "IMPRIME equ %d\nPROCURA equ 0BBECh\nERROSALV equ 0B9FBh\nERROCARR equ 0BB99h\nCARREGOU equ 0BB7Eh\nSAIDA equ 0BADBh\n" % chama(0xAF)
     inc += q("MLIMPA", 0x10, " " * 19) + q("MESPERE", 0x18, "ESPERE...") + q("MSALVO", 0x18, "JOGO SALVO!")
     inc += q("MERRO1", 0x18, "ERRO NO DISQUETE") + q("MERRO2", 0x18, "FALTA MGSAVE.DAT")
-    inc += q("MERRO3C", 0x18, "NOME NÃO EXISTE") + q("MERRO3S", 0x18, "DISQUETE CHEIO") + q("MERRO4", 0x18, "ERRO AO GRAVAR") + q("MFITA", 0x10, "SEM DISQUETE: FITA")
+    inc += q("MERRO3C", 0x18, "NOME NÃO EXISTE") + q("MERRO3S", 0x18, "DISQUETE CHEIO") + q("MERRO4", 0x18, "ERRO AO GRAVAR") + q("MFITA", 0x10, "SEM DISQUETE  :FITA") + q("MSEMDRIVE", 0x18, "SEM DRIVE: FITA") + q("MSEMRAM", 0x18, "SEM RAM: FITA") + q("MINATIVO", 0x10, "DRIVE INATIVO")
+    # lista de jogos salvos
+    qy = lambda nome, x, y, s: "%s: db %s\n" % (nome, ",".join(map(str, bytes([x, y]) + cod(s) + b"\xff")))
+    inc += "MARCADOR equ %d\n" % cod(MARCADOR)[0]
+    inc += qy("MCABECA", 0x18, 0x28, "NOME   LOCAL         CARTÃO") + qy("MSETAS", 0x18, 0xB0, "SETAS ESCOLHEM NA LISTA")
+    inc += qy("MLENDO", 0x18, 0x40, "LENDO O DISQUETE...") + qy("MVAZIO", 0x18, 0x40, "NENHUM JOGO SALVO")
+    inc += qy("MLERRO", 0x18, 0x40, "ERRO AO LER A LISTA") + qy("MLFALTA", 0x18, 0x40, "FALTA MGSAVE.DAT")
+    nomes = [""] + sorted({n for _, _, n in LUGARES})
+    inc += "LUGARES: db %s\n" % ",".join("%d,%d,%d" % (a, b, nomes.index(n)) for a, b, n in LUGARES)
+    inc += "NOMELUG: dw %s\n" % ",".join("LUG%d" % i for i in range(len(nomes)))
+    for i, n in enumerate(nomes): inc += "LUG%d: db %s\n" % (i, ",".join(map(str, cod(n) + b"\xff")))
     with tempfile.TemporaryDirectory() as t:
         open(t + "/disco_textos.inc", "w").write(inc)
         open(t + "/disco.asm", "w").write(open(os.path.join(AQUI, "disco.asm"), encoding="utf-8").read())
@@ -130,9 +151,9 @@ def disco(d, jp):
     novo = bytes.fromhex("3e013202cf2318db")                                    # 52FD: só o modo "obtido"
     novo += bytes([0x3E, 19, 0xCD, 0x0F, 0x53, 0xCD, 0, 0x60, 0x3E, 1])         # 5305: chama o banco 19
     novo += bytes([0x32, 0xF1, 0xF0, 0x32, 0, 0x60, 0xC9])                      # 530F: põe o banco A
-    novo += bytes([0x3E, 19, 0x32, 0, 0x60, 0xC3, 3, 0x60])                     # 5316: partida
+    novo += bytes([0, 0x3E, 19, 0x32, 0, 0x60, 0xC3, 3, 0x60])                  # 5317: partida (5316: vinda de H.READ)
     d[0x12FD:0x12FD + len(novo)] = novo; assert len(novo) <= 0x25
-    troca(d, 2, b"\xf3\x41", b"\x16\x53")
+    troca(d, 2, b"\xf3\x41", b"\x17\x53")
     # banco 15
     o = 15 * 0x2000 - 0xA000
     troca(d, o + 0xB9D5, bytes.fromhex("3e01cdea00"), bytes.fromhex("cd05530000"))
@@ -140,6 +161,16 @@ def disco(d, jp):
     troca(d, o + 0xBBCE, bytes.fromhex("3e0232a1c62143bdcddc40"), bytes.fromhex("cd0553") + bytes(8))                             # tentar de novo volta a pedir o nome
     troca(d, o + 0xBB16, bytes.fromhex("3e0132a1c6c3c7b9"), bytes.fromhex("cd0553c9"))
     for a in (0xBA48, 0xBAC4, 0xBB00, 0xBBCA): troca(d, o + a, b"\xcb\x76", b"\xcb\x46")   # tecla Y vira S
+    # lista: o passo 0 lê o disquete, e cada tecla passa pelo banco 19
+    lista = bytes.fromhex("cd0553")
+    troca(d, o + 0xB9B1, bytes.fromhex("cdd3bc"), lista); troca(d, o + 0xBB39, bytes.fromhex("cdd3bc"), lista)
+    troca(d, o + 0xBC41, bytes.fromhex("af32acfccd9f004f"), lista + bytes.fromhex("3a0af14f00"))
+    troca(d, o + 0xBB4E, bytes.fromhex("21a4bdcddc40"), bytes(6))                 # apagaria uma linha da lista
+    troca(d, o + 0xBC9C, bytes.fromhex("115030"), bytes.fromhex("111898"))        # nome ao lado do pedido
+    troca(d, o + 0xBCB6, bytes.fromhex("01a0a0"), bytes.fromhex("01b0f0"))        # janela maior
+    for a, f in ((0xBCF1, 0xBCFC), (0xBD0F, 0xBD1A)):
+        troca(d, o + a, b"\x10\x30", b"\x10\x10"); troca(d, o + f, b"\xfe\x18\x40", b"\xfe\x18\x18")
+    assert [tuple(jp[6 * 0x2000 + 0x1E73 + 2 * i:][:2]) for i in range(31)] == [x[:2] for x in LUGARES]
     def rot(a, antes, depois):
         antes = antes.replace("_", "\0").replace("?", "[").encode()
         troca(d, o + a, antes, cod(depois.ljust(len(antes))))

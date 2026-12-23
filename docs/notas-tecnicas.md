@@ -61,3 +61,27 @@ tipo 0: 7 letras. tipo 1: 19 x 3 linhas. tipo 2: 16 x 5. tipo 3 (transceptor): 2
 - Se o setor 0 não pode ser lido duas vezes seguidas (código 5), o jogo mostra "SEM DISQUETE: FITA" e segue pela rotina de fita original.
 - Testado com H.PHYD simulado devolvendo "drive sem disquete": TAPOON ao salvar e TAPION ao carregar são chamados. Sem gravador simulado.
 - Repetidos na beta 3: gravar, regravar, carregar, disquete protegido e as 271 páginas de texto.
+
+## Beta 4 (teste no FS-A1GT do MiSTer)
+- Relato na beta 3: "NÃO SALVOU" no Panasonic FS-A1GT. O Turbo R não tem fita: TAPOON sempre devolve erro.
+- A ROM de disquete do Turbo R passa para o R800 antes de H.STKE. A beta 4 volta ao Z80 (CHGCPU 80h), como no jogo original.
+- F100-F105 pertence ao disquete em H.STKE: agora só é escrito depois da cópia para a página 2.
+- Leitura do setor 0 tentada 4 vezes. A última linha mostra o motivo: SEM DRIVE, SEM RAM, SEM DISQUETE n, ERRO NO DISQUETE n, ERRO AO GRAVAR n (n = código de H.PHYD; V = verificação).
+- Causa no FS-A1GT ainda não confirmada. Sem ROM de Turbo R aqui, só foi simulado: a chamada CHGCPU com versão 3.
+
+## Beta 5: drive ainda inativo em H.STKE
+- No FS-A1GT, a beta 4 mostrou SEM DRIVE: H.PHYD ainda valia C9 em H.STKE. A causa exata não está confirmada.
+- Agora, com H.PHYD = C9, procura uma ROM de disquete em todos os slots (AB em 4000h e C3 em 4010h, 4013h, 4016h e 4019h).
+  Sem ROM, começa logo, com fita. Com ROM, devolve o controle à BIOS e espera o próximo H.STKE.
+- H.READ (BASIC pronto) é a garantia de que o jogo começa. Se o drive continua parado, HIMEM volta a F380h, DEVICE a 0,
+  chama o INIT da ROM de disquete e refaz a partida em 7D17h, uma única vez.
+- Se nem assim: DRIVE INATIVO nHHHH. HHHH = HIMEM antes da segunda tentativa; n soma 1 (F313h não é 0: a ROM de disquete
+  pediu H.RUNC), 2 (HOKVLD ligado: passou do teste de MSX2) e 4 (DEVICE não é 0).
+- Testado só com ROM de disquete simulada: espera, segunda tentativa que dá certo, segunda que falha e máquina sem drive.
+
+## Beta 6: lista de saves
+- Gravação da beta 5 confirmada no MiSTer (FS-A1GT).
+- C6A1h = 0 (LISTA) lê as 16 vagas para F110h-F19Fh; 1 (TECLA) recebe cada tecla, e as setas copiam o nome para C6A8h.
+- Local: sala (+0) e sala anterior (+6) dos dados salvos, comparadas com os 31 pontos de retorno do jogo (banco 6, BE73h).
+- Cartão: maior item de 14 a 21 em +168h (25 itens de 4 bytes). O formato do MGSAVE.DAT não mudou.
+- Beta 6 confirmada no MiSTer (FS-A1GT) em 2026-12-22: salvar, lista e carregar.
